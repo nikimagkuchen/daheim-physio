@@ -298,7 +298,6 @@ p.telbig,.sprech p.telbig{font:600 clamp(1.9rem,5vw,2.6rem)/1.2 "DH",system-ui,s
 <label>Oder Ihre E-Mail-Adresse<input id="em" type="email" autocomplete="email"></label>
 <label>Die Anfrage ist für<select id="w"><option>mich selbst</option><option>einen Angehörigen / eine Angehörige</option></select></label>
 <label>Worum geht es?<textarea id="m" rows="4" placeholder="z. B. Mobilität nach einer Operation, Sturzprophylaxe, Schwindel …"></textarea></label>
-<label style="flex-direction:row;display:flex;align-items:center;gap:10px"><input id="e" type="checkbox" style="width:auto">Ich wünsche ein Erstgespräch</label>
 <input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
 <label style="flex-direction:row;display:flex;align-items:flex-start;gap:10px;font-size:.95rem"><input id="dsv" type="checkbox" required style="width:auto;margin-top:4px"><span style="font-weight:400">Ich bin einverstanden, dass meine Angaben, auch zu meiner Gesundheit, zur Bearbeitung meiner Anfrage verarbeitet werden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>
 <button class="btn" type="submit">Anfrage senden</button><small id="fnote" style="color:var(--mute)">Es öffnet sich Ihre E-Mail-App mit der vorbereiteten Nachricht.</small><div id="fok" style="display:none;border:2px solid var(--bx);border-radius:10px;padding:18px 20px;font-weight:600">Vielen Dank! Ihre Anfrage ist bei mir angekommen. Ich melde mich so bald wie möglich bei Ihnen.</div></form>
@@ -377,11 +376,11 @@ document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a
 addEventListener("hashchange",go);go();
 document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
 var g=function(i){return document.getElementById(i)};
-var txt="Guten Tag Frau Andresen,\nmeine Anfrage ist für "+g("w").value+".\n"+(g("m").value?g("m").value+"\n":"")+(g("e").checked?"Ich wünsche ein Erstgespräch.\n":"")+"Name: "+g("n").value+(g("t").value?"\nTelefon: "+g("t").value:"");
+var txt="Guten Tag Frau Andresen,\nmeine Anfrage ist für "+g("w").value+".\n"+(g("m").value?g("m").value+"\n":"")+"Name: "+g("n").value+(g("t").value?"\nTelefon: "+g("t").value:"");
 if(FORM_ENDPOINT){
 if(!g("t").value&&!g("em").value){alert("Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an, damit ich Sie erreichen kann.");return}
 var btn=ev.target.querySelector("button");btn.disabled=true;
-fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Neue Anfrage über daheim-physio.de",_template:"table",_replyto:g("em").value||undefined,_honey:g("hp").value,Name:g("n").value,Telefon:g("t").value,"E-Mail":g("em").value,"Anfrage fuer":g("w").value,Anliegen:g("m").value,Erstgespraech:g("e").checked?"ja":"nein"})})
+fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Neue Anfrage über daheim-physio.de",_template:"table",_replyto:g("em").value||undefined,_honey:g("hp").value,Name:g("n").value,Telefon:g("t").value,"E-Mail":g("em").value,"Anfrage fuer":g("w").value,Anliegen:g("m").value})})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw 0;ev.target.reset();g("fok").style.display="block";btn.style.display="none"})
 .catch(function(){btn.disabled=false;alert("Das Senden hat leider nicht geklappt. Bitte schreiben Sie mir direkt per E-Mail.")});
 return}
