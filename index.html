@@ -380,8 +380,8 @@ if(FORM_ENDPOINT){
 if(!g("t").value&&!g("em").value){alert("Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an, damit ich Sie erreichen kann.");return}
 var btn=ev.target.querySelector("button");btn.disabled=true;
 fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:"a68f82fb-191a-48c4-be96-a0fffb4f83cd",subject:"Neue Anfrage über daheim-physio.de",from_name:"Website Daheim Physio",replyto:g("em").value||undefined,botcheck:g("hp").value,Name:g("n").value,Telefon:g("t").value,"E-Mail":g("em").value,"Anfrage fuer":g("w").value,Anliegen:g("m").value})})
-.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw 0;ev.target.reset();g("fok").style.display="block";btn.style.display="none"})
-.catch(function(){btn.disabled=false;alert("Das Senden hat leider nicht geklappt. Bitte schreiben Sie mir direkt per E-Mail.")});
+.then(function(r){return r.json().catch(function(){return {success:r.ok,message:"HTTP "+r.status}})}).then(function(j){if(!j||String(j.success)!=="true")throw (j&&j.message)||"unbekannt";ev.target.reset();g("fok").style.display="block";btn.style.display="none"})
+.catch(function(e){btn.disabled=false;alert("Das Senden hat leider nicht geklappt. Bitte rufen Sie mich an oder schreiben Sie mir direkt per E-Mail.\n\n(Hinweis: "+(e&&e.message||e)+")")});
 return}
 location.href="mailto:daheim.physio@gmail.com?subject="+encodeURIComponent("Anfrage Physiotherapie")+"&body="+encodeURIComponent(txt)})
 </script></body></html>
