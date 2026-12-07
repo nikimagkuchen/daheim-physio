@@ -299,6 +299,8 @@ p.telbig,.sprech p.telbig{font:600 clamp(1.9rem,5vw,2.6rem)/1.2 "DH",system-ui,s
 <label>Die Anfrage ist für<select id="w"><option>mich selbst</option><option>einen Angehörigen / eine Angehörige</option></select></label>
 <label>Worum geht es?<textarea id="m" rows="4" placeholder="z. B. Mobilität nach einer Operation, Sturzprophylaxe, Schwindel …"></textarea></label>
 <label style="flex-direction:row;display:flex;align-items:center;gap:10px"><input id="e" type="checkbox" style="width:auto">Ich wünsche ein Erstgespräch</label>
+<input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+<label style="flex-direction:row;display:flex;align-items:flex-start;gap:10px;font-size:.95rem"><input id="dsv" type="checkbox" required style="width:auto;margin-top:4px"><span style="font-weight:400">Ich bin einverstanden, dass meine Angaben, auch zu meiner Gesundheit, zur Bearbeitung meiner Anfrage verarbeitet werden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>
 <button class="btn" type="submit">Anfrage senden</button><small id="fnote" style="color:var(--mute)">Es öffnet sich Ihre E-Mail-App mit der vorbereiteten Nachricht.</small><div id="fok" style="display:none;border:2px solid var(--bx);border-radius:10px;padding:18px 20px;font-weight:600">Vielen Dank! Ihre Anfrage ist bei mir angekommen. Ich melde mich so bald wie möglich bei Ihnen.</div></form>
 </div></section></div>
 <div class="v" id="v-impressum"><section><div class="w legal">
@@ -335,7 +337,7 @@ p.telbig,.sprech p.telbig{font:600 clamp(1.9rem,5vw,2.6rem)/1.2 "DH",system-ui,s
 <p>Die Website wird verschlüsselt (HTTPS) übertragen. Sie erkennen das am Schloss-Symbol in der Adresszeile Ihres Browsers. So können Dritte Ihre Eingaben auf dem Übertragungsweg nicht mitlesen.</p>
 <h2>6. Kontaktaufnahme</h2>
 <p>Wenn Sie mich per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeite ich Ihre Angaben (Name, Kontaktdaten, Inhalt Ihrer Nachricht), um Ihre Anfrage zu beantworten und ein Erstgespräch zu vereinbaren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen), sonst Art. 6 Abs. 1 lit. f DSGVO.</p>
-<p>Das Anfrageformular dieser Website überträgt keine Daten an einen Server. Es öffnet nur Ihre E-Mail-App mit einer vorbereiteten Nachricht, die erst durch Ihr Absenden verschickt wird.</p>
+<p>Wenn Sie das Anfrageformular nutzen, werden Ihre Angaben (Name, Telefonnummer, E-Mail-Adresse und Ihre Nachricht) über den Dienst FormSubmit (formsubmit.co) an mein E-Mail-Postfach weitergeleitet. Dabei kann eine Übermittlung in Drittländer außerhalb der EU, zum Beispiel in die USA, nicht ausgeschlossen werden. Mein E-Mail-Postfach wird von Google (Gmail) bereitgestellt. Da Ihre Nachricht Angaben zu Ihrer Gesundheit enthalten kann, erfolgt die Verarbeitung auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), die Sie mit dem Häkchen im Formular erteilen. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen. Bitte schreiben Sie im Formular nur das Nötigste; Einzelheiten besprechen wir gern persönlich. Wenn Sie den Dienst nicht nutzen möchten, erreichen Sie mich auch per Telefon oder E-Mail.</p>
 <p>Wenn Sie mir über WhatsApp schreiben, wird Ihre Nachricht zusätzlich von WhatsApp (WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland, ein Unternehmen der Meta-Gruppe) verarbeitet. Die Nachrichten selbst sind Ende-zu-Ende-verschlüsselt, WhatsApp erhält aber Verbindungsdaten wie Telefonnummer und Zeitpunkt; dabei kann es auch zu einer Übermittlung in die USA kommen. Weitere Informationen finden Sie in der Datenschutzerklärung von WhatsApp. Wenn Sie das nicht möchten, erreichen Sie mich gern per E-Mail oder Telefon.</p>
 <p>Bitte teilen Sie per E-Mail oder WhatsApp nur das Nötigste mit, Einzelheiten zu Ihrer Gesundheit besprechen wir besser persönlich.</p>
 <h2>7. Verarbeitung von Patientendaten</h2>
@@ -367,7 +369,7 @@ p.telbig,.sprech p.telbig{font:600 clamp(1.9rem,5vw,2.6rem)/1.2 "DH",system-ui,s
 <div class="fab"><span>Direkt anfragen</span><a class="tel" href="tel:+4915142809797">Anrufen</a><a class="wa" href="https://wa.me/4915142809797" target="_blank" rel="noopener">WhatsApp</a><a class="em" href="mailto:daheim.physio@gmail.com?subject=Anfrage%20Physiotherapie">E-Mail</a></div>
 <script>
 // Hier die Adresse eines Formular-Dienstes eintragen (siehe Hinweis), dann kommen Anfragen automatisch per E-Mail.
-var FORM_ENDPOINT="";
+var FORM_ENDPOINT="https://formsubmit.co/ajax/daheim.physio@gmail.com";
 if(FORM_ENDPOINT){var fn=document.getElementById("fnote");if(fn)fn.textContent="Ihre Anfrage wird direkt an mich übermittelt."}
 function go(){var h=(location.hash||"#start").slice(1);if(!/^(start|lebenslauf|kontakt|impressum|datenschutz)$/.test(h))h="start";
 document.querySelectorAll(".v").forEach(function(e){e.classList.toggle("on",e.id==="v-"+h)});
@@ -379,8 +381,8 @@ var txt="Guten Tag Frau Andresen,\nmeine Anfrage ist für "+g("w").value+".\n"+(
 if(FORM_ENDPOINT){
 if(!g("t").value&&!g("em").value){alert("Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an, damit ich Sie erreichen kann.");return}
 var btn=ev.target.querySelector("button");btn.disabled=true;
-fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({Name:g("n").value,Telefon:g("t").value,"E-Mail":g("em").value,"Anfrage fuer":g("w").value,Anliegen:g("m").value,Erstgespraech:g("e").checked?"ja":"nein"})})
-.then(function(r){if(!r.ok)throw 0;ev.target.reset();g("fok").style.display="block";btn.style.display="none"})
+fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Neue Anfrage über daheim-physio.de",_template:"table",_replyto:g("em").value||undefined,_honey:g("hp").value,Name:g("n").value,Telefon:g("t").value,"E-Mail":g("em").value,"Anfrage fuer":g("w").value,Anliegen:g("m").value,Erstgespraech:g("e").checked?"ja":"nein"})})
+.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw 0;ev.target.reset();g("fok").style.display="block";btn.style.display="none"})
 .catch(function(){btn.disabled=false;alert("Das Senden hat leider nicht geklappt. Bitte schreiben Sie mir direkt per E-Mail.")});
 return}
 location.href="mailto:daheim.physio@gmail.com?subject="+encodeURIComponent("Anfrage Physiotherapie")+"&body="+encodeURIComponent(txt)})
