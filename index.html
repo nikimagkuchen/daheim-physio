@@ -183,6 +183,7 @@ body,header,.hero,section,footer{color:#1f181b}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:0}
 .card{background:#fff;border:2px solid var(--line);border-left:6px solid var(--bx);border-radius:10px;padding:22px 24px;font-size:1.1rem;line-height:1.6}
 .card b{display:block;font:600 1.7rem "DH",system-ui,sans-serif;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.card ul.fw{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:8px}.card ul.fw li{position:relative;padding-left:34px;font-size:1.15rem}.card ul.fw li:before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--bx);color:#fff;font-size:.85rem;line-height:24px;text-align:center;font-weight:700}.card .fwh{display:block;font-size:1rem;color:var(--mute)}
 .sprech h2::after{display:none}
 @media(max-width:800px){.cards{grid-template-columns:1fr}}
 .list.plain div::before{counter-increment:none;content:"";flex:none;min-width:9px;width:9px;height:9px;background:var(--bx);transform:rotate(45deg);margin-top:.75em}
@@ -265,7 +266,7 @@ p.telbig,.sprech p.telbig{font:600 clamp(1.9rem,5vw,2.6rem)/1.2 "DH",system-ui,s
 <li><b>Manuelle Lymphdrainage</b> und Kompressionsbandagierung (KPE)</li>
 <li><b>Gezielte Übungen und Routinen</b> für Ihren Alltag</li></ul></div>
 <div class="card"><b>Auch für Angehörige</b>Ich berate zu Hilfsmitteln, zeige einfache Übungen und nehme Ihnen Sorgen ab.</div>
-<div class="card"><b>Für wen ich da bin</b>Ich komme zu Ihnen, wenn Sie privat versichert sind oder Beihilfe bekommen. Sind Sie gesetzlich versichert, können Sie die Behandlung selbst bezahlen. Sie sind herzlich willkommen. Mit der gesetzlichen Krankenkasse kann ich leider nicht abrechnen. Ein Rezept vom Arzt brauchen Sie nicht unbedingt. Ich darf die Behandlung selbst verordnen.</div>
+<div class="card"><b>Für wen ich da bin</b><ul class="fw"><li>Privat versichert</li><li>Mit Beihilfe</li><li>Selbstzahler – auch gesetzlich Versicherte</li><li>Auch ohne Rezept vom Arzt</li></ul><span class="fwh">Mit der gesetzlichen Krankenkasse kann ich leider nicht abrechnen.</span></div>
 </div></div></section>
 
 <section><div class="w"><h2>So beginnen wir</h2>
